@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 · 2026-12-07
+- שני הדפים מחוברים ל-Apps Script של האירוע (`#config`).
+
 ## 1.0.0 · 2026-12-07
 הגרסה הראשונה כמאגר, במבנה של Reality Check: כל דף קובץ אחד, תוכן ב-JSON, Domain טהור, Net מבודד, ו-Apps Script אחד מול Google Sheets.
 
