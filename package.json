@@ -1,0 +1,17 @@
+{
+  "name": "exai-2026-recap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EX:AI 2026: דפי האירוע המסכם. כל דף קובץ HTML אחד, Google Sheets כ-backend אופציונלי.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.48.0"
+  }
+}

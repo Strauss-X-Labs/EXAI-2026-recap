@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חכות, לא דגים · EX:AI 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, community in-joke; short lines, no lecturing
+   IDEA: a night fishing trip. Every station of the year is a cast of the rod
+   PICTURE: a deep sea with answer-fish swimming; the rod drops a line to the one you pick
+   COLOUR and TYPE: deep sea blue ground, gold (EX:AI) accent, coral/teal fish; Rubik
+   LAYOUT: small header, question above the sea, sea is the stage; stacks naturally on phones */
+:root{color-scheme:light dark;--font-body:Rubik,"Segoe UI",Arial,sans-serif;--bg:light-dark(#eaf3f6,#06141d);--ink:light-dark(#0c2230,#e8f1f4);--muted:light-dark(#3f5b69,#9fb6c0);--card:light-dark(#ffffff,#0e2533);--line:light-dark(#cfe0e6,#1d3a4a);--gold:#f2b53a;--gold-ink:#2a1c00;--ok:#2fae86;--bad:#e8664f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,28px) max(4vw,14px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:800;font-size:20px}.brand b{color:var(--gold)}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px;white-space:nowrap}
+.pill strong{color:light-dark(#8a5a00,var(--gold));font-weight:800}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 20px 14px;border-bottom:0}
+.q .tag{font-size:14px;color:var(--muted);font-weight:500}
+.q h2{margin:4px 0 0;font-size:clamp(21px,3.2vw,30px);line-height:1.2;text-wrap:balance}
+.timer{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:right;transition:transform .2s linear}
+.sea{position:relative;height:clamp(380px,58vh,540px);border-radius:0 0 18px 18px;overflow:hidden;background:linear-gradient(#0b3550 0%,#0a2b42 12%,#082236 45%,#04121d 100%);isolation:isolate}
+.sea.solo{border-radius:18px}
+.sea.end{height:auto;min-height:clamp(380px,58vh,540px)}
+.sea.end .screen{position:relative;inset:auto;padding:84px 16px 28px}
+.sky{position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(#123b57,#0d3550)}
+.wave{position:absolute;top:52px;left:0;width:200%;height:24px;animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(50%)}}
+.rays{position:absolute;inset:60px 0 0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.035) 0 40px,transparent 40px 120px);pointer-events:none}
+.boat{position:absolute;top:10px;left:50%;width:150px;margin-left:-75px;z-index:3}
+.line{position:absolute;top:32px;left:calc(50% + 62px);width:2px;height:30px;background:rgba(242,181,58,.85);z-index:2;transform-origin:top;transition:height .5s cubic-bezier(.3,.7,.3,1),left .5s}
+.hook{position:absolute;bottom:-12px;left:-6px;width:14px;height:14px;border:3px solid var(--gold);border-top:0;border-radius:0 0 10px 10px}
+.bubble{position:absolute;bottom:-10px;width:8px;height:8px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;animation:up 7s linear infinite}
+@keyframes up{to{transform:translateY(-560px);opacity:0}}
+.fish{position:absolute;display:flex;isolation:isolate;align-items:center;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:#10202a;z-index:4;will-change:transform;transition:opacity .4s}
+.fish.go{transition:opacity .4s,transform .6s}
+.fish:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:30px}
+@keyframes wag{from{transform:scaleY(.78) rotate(-10deg)}to{transform:scaleY(1.06) rotate(10deg)}}
+.fish.r{flex-direction:row-reverse}.fish.r .body{border-radius:12px 30px 30px 12px;padding:12px 26px 12px 22px}.fish.r .body::before{left:auto;right:16px}.fish.r .body span{padding-left:0;padding-right:14px}.fish.r .tail{margin-right:0;margin-left:-14px;clip-path:polygon(100% 36%,0 0,20% 50%,0 100%,100% 64%);transform-origin:right center}
+.fish.dash .tail{animation-duration:.14s}
+.body{position:relative;background:var(--c,#ff9b7a);border-radius:30px 12px 12px 30px;padding:12px 22px 12px 26px;min-height:52px;display:flex;align-items:center;max-width:min(330px,62vw);font-weight:500;font-size:16px;line-height:1.25;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),inset 0 6px 0 rgba(255,255,255,.25),0 8px 18px rgba(0,0,0,.35)}
+.body::before{content:"";position:absolute;left:16px;top:50%;width:9px;height:9px;margin-top:-10px;background:#10202a;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.body span{padding-left:14px}
+.tail{position:relative;z-index:-1;width:34px;height:46px;margin-right:-14px;transform-origin:left center;animation:wag var(--w,.36s) ease-in-out infinite alternate;background:var(--c,#ff9b7a);clip-path:polygon(0 36%,100% 0,80% 50%,100% 100%,0 64%);filter:brightness(.88)}
+.fish:hover .body{filter:brightness(1.06)}
+.fish.caught{opacity:0}
+.fish.wrong .body{background:#5b6d76;color:#e8f1f4}
+.fish.right .body{box-shadow:0 0 0 4px var(--gold),0 8px 18px rgba(0,0,0,.35)}
+.fb{position:absolute;inset:auto 14px 14px;z-index:6;background:rgba(6,20,29,.94);color:#e8f1f4;border:1px solid #24475a;border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;transform:translateY(130%);transition:transform .35s}
+.fb.show{transform:none}
+.fb h3{margin:0;font-size:20px}.fb p{margin:2px 0 0;color:#b9ccd4;font-size:16px;max-width:60ch}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--gold);color:var(--gold-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.screen{position:absolute;inset:64px 0 0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e8f1f4;overflow-y:auto}
+.screen h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:800;text-wrap:balance}
+.screen h1 em{font-style:normal;color:var(--gold)}
+.screen p{max-width:52ch;color:#b9ccd4;margin:10px auto 18px}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;color:var(--gold);line-height:1}
+.rank{font-size:24px;font-weight:700;margin-top:4px}
+textarea{width:min(520px,100%);min-height:84px;font:inherit;font-size:16px;border-radius:14px;border:1.5px solid #2c5568;background:#0b2230;color:#e8f1f4;padding:12px;resize:vertical}
+textarea:focus{outline:2px solid var(--gold)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.note{font-size:14px;color:var(--muted);margin-top:14px;text-align:center}
+.screen p.small,.small{font-size:14px;color:#a9c0ca;margin-top:6px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(560px,100%);margin:0 auto 18px}
+.pk{font:inherit;color:#e8f1f4;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:8px 4px 10px;cursor:pointer;min-height:44px}
+.pk svg{width:52px;height:64px;display:block;margin:0 auto}
+.pk b{display:block;font-size:14px;font-weight:700}
+.pk[aria-checked=true]{border-color:var(--gold);background:rgba(242,181,58,.16)}
+.pk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.board{width:min(480px,100%);display:grid;gap:6px;margin:12px auto 4px}
+.lr{display:grid;grid-template-columns:34px 40px 1fr auto;align-items:center;gap:8px;background:#e8f1f4;color:#10202a;border-radius:12px;padding:6px 12px;font-weight:700;animation:slide .5s both;text-align:start}
+.lr.me{background:var(--gold);color:#2a1c00}.lr .p{font-size:22px;font-weight:800}.lr svg{width:32px;height:40px}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.rev{width:min(640px,100%);margin:16px auto 0;display:grid;gap:6px;text-align:start}
+.rev div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px;font-size:15px;color:#cfe0e6}
+.rev b{color:var(--gold)}.rev .x i{color:#ff8f7a;font-style:normal;font-weight:800}.rev i{color:#5fd1a8;font-style:normal;font-weight:800}
+.rev .pct{display:block;font-size:13px;color:#a9c0ca;margin-top:2px}
+.rev .list{display:contents}
+.rev h4{margin:6px 0 0;font-size:18px;color:#e8f1f4}
+.screen.top{justify-content:flex-start;padding-top:24px}
+.share,.cmp{width:min(560px,100%);margin:18px auto 0;background:rgba(255,255,255,.06);border:1px solid #24475a;border-radius:18px;padding:14px}
+.share h4,.cmp h4{margin:0 0 8px;font-size:18px;color:#e8f1f4}
+.cmp .status{color:#e8f1f4;font-weight:500;margin:10px auto 0;min-height:1.5em}
+.share img{width:min(260px,70%);border-radius:12px;display:block;margin:0 auto;box-shadow:0 10px 24px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto}
+.wa{background:#25d366;color:#06270f}
+.conf{position:absolute;top:-16px;width:9px;height:14px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{80%{opacity:1}to{transform:translateY(1100px) rotate(720deg);opacity:0}}
+@media(max-width:600px){.body{font-size:15px;padding:10px 16px 10px 22px;min-height:46px}.tail{width:24px;height:36px}.boat{width:120px;margin-left:-60px}.line{left:calc(50% + 50px)}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.tail,.wave,.bubble,.lr{animation:none}.conf{display:none}.line,.fb,.fish.go{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">EX:AI <b>·</b> חכות, לא דגים</div>
+    <div class="hud" id="hud" hidden>
+      <span class="pill">תחנה <strong id="st">1</strong> מתוך <span id="tot"></span></span>
+      <span class="pill">חכות <strong id="sc">0</strong></span>
+    </div>
+  </header>
+  <main>
+  <div class="q" id="qbox" hidden>
+    <div class="tag" id="qtag"></div>
+    <h2 id="qtext"></h2>
+    <div class="timer" aria-hidden="true"><i id="tbar"></i></div>
+  </div>
+  <div class="sea solo" id="sea">
+    <div class="sky"></div>
+    <svg class="wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q25 0 50 12 T100 12 T150 12 T200 12 T250 12 T300 12 T350 12 T400 12 V24 H0Z" fill="#0b3550"/></svg>
+    <div class="rays"></div>
+    <svg class="boat" viewBox="0 0 150 60" aria-hidden="true">
+      <path d="M8 38 H122 L108 56 H24 Z" fill="#f2b53a"/><path d="M24 56 H108 L112 51 H20Z" fill="#c98a17"/>
+      <g id="pilot"></g>
+      <path d="M72 26 L137 22" stroke="#e8f1f4" stroke-width="3" stroke-linecap="round"/>
+      <text x="40" y="49" font-family="Rubik,Arial" font-size="9" font-weight="800" fill="#2a1c00">EX:AI</text>
+    </svg>
+    <div class="line" id="line"><div class="hook"></div></div>
+    <div id="bubbles" aria-hidden="true"></div>
+    <div id="pond"></div>
+
+    <section class="screen" id="home">
+      <h1>מתן <em>חכות</em>.<br>לא דגים.</h1>
+      <p><span id="homeCount"></span> תחנות מהמסע של קהילת EX:AI ב-2026. בכל תחנה שוחים כמה דגים, ורק אחד מהם הוא החכה הנכונה. דגו אותו מהר, ותקבלו בונוס. מי יוצא/ת עם הכי הרבה חכות?</p>
+      <div class="pick" id="pick" role="radiogroup" aria-label="בחירת דמות"></div>
+      <button class="btn" id="go" type="button">לזרוק חכה</button>
+    </section>
+
+    <section class="screen top" id="end" hidden>
+      <div class="big" id="score">0</div>
+      <div id="scoreLine"></div>
+      <div class="rank" id="rankTitle"></div>
+      <p class="small" id="rankText"></p>
+      <div class="board" id="board"></div>
+      <p class="small">שאר הדייגים הם דמויות במשחק.</p>
+
+      <div class="cmp" id="cmp" hidden>
+        <h4>ואיך אני למול כל הקהילה?</h4>
+        <button class="btn" id="cmpBtn" type="button">הראו לי איך אני למול כולם</button>
+        <p class="small">נשלחים רק הניקוד ואילו תחנות דגתם, בעילום שם. לא השם, לא הדמות ולא מה שתכתבו למטה.</p>
+        <p class="status" id="cmpStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="rev"><h4>3 החכות שלקחנו מהשנה</h4><div class="list" id="takeaways"></div></div>
+      <div class="rev"><h4>מה דגנו השנה</h4><div class="list" id="review"></div></div>
+
+      <h2 class="h1like" style="margin:22px 0 0;font-size:clamp(30px,5vw,44px)"><em style="font-style:normal;color:var(--gold)">למה לא?</em></h2>
+      <p>צעד אחד, כזה שבינואר הייתם אומרים עליו "עוד מוקדם". כתבו אותו עכשיו. הוא נשאר רק אצלכם ובתמונה.</p>
+      <textarea id="why" aria-label="הצעד שלי ל-2027" placeholder="ב-2027 אני..."></textarea>
+      <div class="share"><h4>שיתוף כתמונה</h4><img id="card" alt="כרטיס התוצאה שלי">
+        <div class="row"><button class="btn wa" id="wa" type="button">שליחה בוואטסאפ</button><button class="btn ghost" id="save" type="button">שמירת התמונה</button><button class="btn ghost" id="copyImg" type="button">העתקת התמונה</button></div>
+        <p class="small" id="msg" aria-live="polite">בטלפון אפשר גם ללחוץ לחיצה ארוכה על התמונה ולשתף אותה.</p>
+      </div>
+      <div class="row"><button class="btn ghost" id="again" type="button">עוד סיבוב</button><button class="btn ghost" id="swap" type="button">החלפת דייג/ת</button></div>
+    </section>
+
+    <div class="fb" id="fb" aria-live="polite"><div><h3 id="fbh"></h3><p id="fbp"></p></div><button class="btn" id="next" type="button">לתחנה הבאה</button></div>
+  </div>
+  </main>
+  <p class="note" id="privacyLocal">הכול נשאר בדפדפן שלך. שום תשובה לא נשלחת לאף אחד.</p>
+  <p class="note" id="privacyCompare" hidden>הכול נשאר בדפדפן שלך. בסוף אפשר לבחור לשלוח את הניקוד בעילום שם, כדי לראות איך אתם למול כל הקהילה.</p>
+</div>
+
+<script type="application/json" id="content">
+{
+  "meta": { "version": "1.0.0", "title": "חכות, לא דגים", "seconds": 20, "base": 10, "bonusMax": 5 },
+  "pilots": [
+    { "id": "bot", "name": "רובוטי" },
+    { "id": "owl", "name": "ינשופה" },
+    { "id": "fish", "name": "דג זהב" },
+    { "id": "snail", "name": "שבלול טורבו" }
+  ],
+  "stations": [
+    { "tag": "ינואר · לא עוד כנס", "q": "המשפט שמלווה את EX:AI לאורך כל השנה:", "a": ["מתן חכות, לא דגים", "ידע הוא כוח", "קודם טכנולוגיה, אחר כך אנשים"], "fb": "לא לתת לארגון תשובה. לתת למנהלים כלים לייצר תשובות בעצמם." },
+    { "tag": "ינואר · המצפן", "q": "כל מפגש השנה שילב שלושה רכיבים. מה הם?", "a": ["Mindset · Toolset · Skillset", "People · Process · Platform", "Plan · Build · Run"], "fb": "תפיסת עולם, ארגז כלים, והשראה מעמיתים שכבר פיצחו." },
+    { "tag": "פברואר · חכה 1", "q": "מה היה הכלל בסדנאות המעשיות?", "a": ["לא להקשיב. לנסות.", "לשבת ולרשום", "לקבל סיכום במייל"], "fb": "מנהלים עבדו עם הכלים בזמן אמת, ונבנתה שפה משותפת." },
+    { "tag": "מרץ · Vibe Coding", "q": "מה עשו המנהלים בסדנת ה-Vibe Coding?", "a": ["הביאו אתגרים אמיתיים מהארגון", "צפו בהדגמה של ספק", "קראו מאמר על קוד"], "fb": "גם כשהיא עברה ל-Teams עם אזעקות ברקע. מלדבר, לעשות." },
+    { "tag": "אפריל · חכה 2", "q": "\"אל תשוו את עצמכם לאחר.\" ומה כן?", "a": ["למצוא את מקומכם במודל הבשלות", "להעתיק את המתחרה המוביל", "לחכות שהשוק יתבגר"], "fb": "כל מנהל מצא את הארגון שלו על המפה, בלי להתבייש." },
+    { "tag": "מאי · AI Hub", "q": "מה AI Hub נותן לארגון?", "a": ["תשתית AI אחודה: גמישות, שליטה וממשל", "עוד צ'טבוט לעובדים", "החלפה של כל המערכות הקיימות"], "fb": "מערכת ההפעלה הארגונית של ה-AI." },
+    { "tag": "יוני–יולי · חכה 3", "q": "הסוכנים קפצו קדימה, לפני תוכניות העבודה. מה החכה?", "a": ["להפשיל שרוולים ולהתנסות", "לחכות לתוכנית עבודה מסודרת", "להעביר את הנושא ל-IT"], "fb": "הסוכנים לא מחכים. המנהיג מתנסה ראשון." },
+    { "tag": "ספטמבר · מייעול לצמיחה", "q": "לפני שמכניסים AI לתהליך קיים, מה שואלים קודם?", "a": ["האם התהליך הזה צריך להתקיים בכלל?", "איזה כלי הכי זול?", "כמה אנשים אפשר לחסוך?"], "fb": "Doing better things, לא רק Doing things better. מייעול הקיים להמצאה מחדש ולמנועי צמיחה." },
+    { "tag": "ספטמבר · חכה 4", "q": "ROAI זה:", "a": ["Return on AI: למדוד ערך אמיתי", "Rate of AI Integration", "Risk of AI"], "fb": "מהתלהבות למדידה. השאלה שכולם מתביישים לשאול: כמה זה שווה?" },
+    { "tag": "נובמבר · ניהול השינוי", "q": "הטכנולוגיה כבר כאן. איפה הפער?", "a": ["בניהול: השינוי מתחיל במנהל", "בעוד כלים ורישיונות", "בעובדים בקצה"], "fb": "Go‑to‑Change: מתחילים במנהל, לא בעובד בקצה. אי אפשר לנצח במשחק החדש עם ספר החוקים הישן." },
+    { "tag": "מה למדנו", "q": "כששאלנו מה הכי נתן לכם השנה, מה שמענו הכי הרבה?", "a": ["שכולם מתמודדים עם אותן בעיות", "המצגות", "הכיבוד"], "fb": "אחד מכם קרא לזה אומץ ניהולי. הידע גר בקהילה." },
+    { "tag": "השלמה", "q": "\"היו שלום, ותודה על ה...\"", "a": ["דגים", "קפה", "שקפים"], "fb": "השנה משנים מילה אחת: תודה על החכות." },
+    { "tag": "2027", "q": "השנה הבאה: מ-AI Leadership ל...", "a": ["AI Impact", "AI Hype", "AI Fatigue"], "fb": "ממנהיגות לאימפקט." }
+  ],
+  "ranks": [
+    { "min": 0.8, "title": "מאסטר/ית חכות", "text": "את/ה כבר מלמד/ת אחרים לדוג." },
+    { "min": 0.6, "title": "מחזיק/ת חכה", "text": "היית שם כל השנה, וזה ניכר." },
+    { "min": 0.35, "title": "דייג/ת בדרך", "text": "יש חכה ביד. 2027 תהיה שנת הדגה." },
+    { "min": 0, "title": "דג זהב סקרן", "text": "יש למה לחזור למפגשים ב-2027." }
+  ],
+  "takeaways": [
+    "השינוי הוא ניהולי, והוא מתחיל בך: מפשילים שרוולים, מתנסים ראשונים ומובילים.",
+    "לא רק לייעל את הקיים: לשאול אם הוא צריך להתקיים, להתחיל מהבעיה ולמדוד ערך אמיתי.",
+    "לא עושים את זה לבד: הידע גר בקהילה, ומי שיודע לשאול מנצח."
+  ],
+  "share": {
+    "community": "קהילת EX:AI · 2026",
+    "tagline": "מתן חכות. לא דגים.",
+    "message": "{pilot} ואני דגנו {score} חכות במשחק של קהילת EX:AI 2026. מתן חכות. לא דגים.",
+    "file": "exai-2026-chakot.png"
+  }
+}
+</script>
+
+<script type="application/json" id="config">
+{
+  "endpoint": "",
+  "minCompare": 5
+}
+</script>
+
+<script id="ex-domain">
+// Domain: pure functions. Content and answers in, data out. No DOM, no time, no randomness.
+globalThis.EXDomain = (() => {
+  "use strict";
+
+  const maxScore = (content) => content.stations.length * (content.meta.base + content.meta.bonusMax);
+
+  // A right catch is worth base points, plus a bonus for the time left.
+  const points = (left, meta) => {
+    const t = Math.max(0, Math.min(left, meta.seconds));
+    return meta.base + Math.round((t / meta.seconds) * meta.bonusMax);
+  };
+
+  // ranks are ordered from the highest "min" down to 0.
+  const rankFor = (score, max, ranks) => {
+    const x = max > 0 ? score / max : 0;
+    const r = ranks.find((k) => x >= k.min);
+    if (!r) throw new RangeError(`No rank for ${score}/${max}`);
+    return r;
+  };
+
+  // Where each fish starts, as % of the sea. Lanes never overlap.
+  const lanes = (n) => {
+    const tops = n <= 2 ? [34, 64] : n === 3 ? [24, 49, 74] : n === 4 ? [20, 40, 60, 80] : [16, 32, 48, 64, 80];
+    const lefts = n <= 2 ? [14, 46] : n === 3 ? [10, 42, 22] : n === 4 ? [8, 42, 16, 46] : [10, 44, 18, 40, 12];
+    return tops.slice(0, n).map((t, k) => ({ top: t, left: lefts[k] }));
+  };
+
+  // Transfer format: one "0"/"1" per station, in order.
+  const encode = (log, count) => Array.from({ length: count }, (_, i) => (log[i] && log[i].ok ? "1" : "0")).join("");
+  const hits = (bits) => bits.split("").filter((x) => x === "1").length;
+
+  const leaderboard = (me, score, others) =>
+    [{ id: me, score, me: true }].concat(others.map((o) => ({ id: o.id, score: o.score, me: false })))
+      .sort((a, b) => b.score - a.score || Number(b.me) - Number(a.me));
+
+  const fill = (template, vars) => template.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+
+  // stats from the sheet: { n, avg, beat (0..1 of the others), rate: [0..1 per station] }.
+  const compare = (score, stats) => {
+    if (!stats || stats.avg === null || stats.avg === undefined) return null;
+    const beat = Math.round(stats.beat * 100);
+    const rates = stats.rate.map((r) => Math.round(r * 100));
+    const message = `הממוצע בקהילה: ${stats.avg} חכות. עקפת ${beat}% מהדייגים (מתוך ${stats.n}).`;
+    return { avg: stats.avg, beat, rates, above: score > stats.avg, message };
+  };
+
+  return Object.freeze({ maxScore, points, rankFor, lanes, encode, hits, leaderboard, fill, compare });
+})();
+</script>
+
+<script id="ex-net">
+// Net adapter: the only block allowed to talk to the network or keep anything on the device.
+// Keeps a random device id and two local preferences. The score leaves only on a click.
+globalThis.EXNet = (() => {
+  "use strict";
+  const CONFIG = JSON.parse(document.getElementById("config").textContent);
+  const endpoint = typeof CONFIG.endpoint === "string" ? CONFIG.endpoint.trim() : "";
+  const enabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const DEVICE_KEY = "exai.device";
+  const PREFS = Object.freeze({ pilot: "exai.pilot", why: "exai.whynot" }); // stay on the device, never sent
+  let memoryId = null;
+
+  const randomId = () => {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  };
+
+  const deviceId = () => {
+    try {
+      const saved = localStorage.getItem(DEVICE_KEY);
+      if (/^[0-9a-f]{32}$/.test(saved || "")) return saved;
+      const fresh = randomId();
+      localStorage.setItem(DEVICE_KEY, fresh);
+      return fresh;
+    } catch {
+      return (memoryId ??= randomId());
+    }
+  };
+
+  const pref = (name) => { try { return localStorage.getItem(PREFS[name]) || ""; } catch { return ""; } };
+  const setPref = (name, value) => { try { localStorage.setItem(PREFS[name], String(value)); } catch { /* private mode */ } };
+
+  // Sends { p, v, d, s, a } and returns { n, avg, beat, rate } (nulls below minCompare).
+  const submit = async (version, score, bits) => {
+    if (!enabled) throw new Error("Not configured");
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // simple request: no CORS preflight
+      body: JSON.stringify({ p: "fishing", v: version, d: deviceId(), s: score, a: bits }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Rejected");
+    return data;
+  };
+
+  return Object.freeze({ enabled, minCompare: CONFIG.minCompare, submit, pref, setPref });
+})();
+</script>
+
+<script id="ex-ui">
+// UI adapter: reads the spec, asks the domain, draws. No scoring and no network here.
+(() => {
+  "use strict";
+  const C = JSON.parse(document.getElementById("content").textContent);
+  const D = globalThis.EXDomain, Net = globalThis.EXNet;
+  const META = C.meta, Q = C.stations, MAX = D.maxScore(C);
+  const NAME = Object.fromEntries(C.pilots.map((p) => [p.id, p.name]));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+  // Pilot art, keyed by the ids in the spec.
+  const ART = {
+    bot: '<rect x="56" y="22" width="18" height="16" rx="3" fill="#37c8b8"/><rect x="57" y="7" width="16" height="14" rx="3" fill="#d9e4e8"/><rect x="59" y="11" width="12" height="4" rx="2" fill="#37c8b8"/><path d="M65 7V2" stroke="#9aa" stroke-width="1.5"/><circle cx="65" cy="2" r="2.2" fill="#ff5f7e"/>',
+    owl: '<ellipse cx="65" cy="29" rx="10" ry="10" fill="#9b7bff"/><circle cx="65" cy="15" r="9" fill="#9b7bff"/><path d="M57 9l2-7 4 5zM73 9l-2-7-4 5z" fill="#7a5be0"/><circle cx="61.5" cy="14" r="3.6" fill="#fff"/><circle cx="68.5" cy="14" r="3.6" fill="#fff"/><circle cx="61.5" cy="14" r="1.7" fill="#10202a"/><circle cx="68.5" cy="14" r="1.7" fill="#10202a"/><path d="M63.5 18h3l-1.5 3z" fill="#f2b53a"/>',
+    fish: '<path d="M65 4l-5 6h10z" fill="#ffb27a"/><ellipse cx="65" cy="23" rx="10" ry="15" fill="#ff8a3d"/><circle cx="61" cy="17" r="3.2" fill="#fff"/><circle cx="61" cy="17" r="1.5" fill="#10202a"/><circle cx="69" cy="17" r="3.2" fill="#fff"/><circle cx="69" cy="17" r="1.5" fill="#10202a"/><ellipse cx="65" cy="24" rx="2.5" ry="1.6" fill="#b4501c"/>',
+    snail: '<circle cx="68" cy="27" r="10" fill="#ff5fa2"/><path d="M68 27m-6 0a6 6 0 1 0 6-6a3 3 0 1 0 3 3" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse cx="58" cy="30" rx="5" ry="8" fill="#9be37f"/><path d="M56 23l-2-9M60 23l2-9" stroke="#9be37f" stroke-width="1.8"/><circle cx="54" cy="13" r="2" fill="#10202a"/><circle cx="62" cy="13" r="2" fill="#10202a"/>',
+  };
+  const PK = C.pilots.map((p) => p.id);
+  const mini = (k) => `<svg viewBox="50 -2 30 42" aria-hidden="true">${ART[k]}</svg>`;
+  let me = PK.includes(Net.pref("pilot")) ? Net.pref("pilot") : PK[0];
+  const setPilot = () => { $("pilot").innerHTML = ART[me]; };
+
+  const COLORS = ["#ff9b7a", "#5fd1c1", "#ffd36e", "#a9b8ff", "#ff86b0"];
+  const sea = $("sea"), pond = $("pond"), fb = $("fb"), line = $("line");
+  let i = 0, score = 0, right = 0, timer = null, left = META.seconds, locked = false, log = [], stats = null;
+
+  $("tot").textContent = Q.length;
+  $("homeCount").textContent = Q.length;
+  $("bubbles").innerHTML = Array.from({ length: 12 }, (_, k) => `<span class="bubble" style="left:${(k * 83) % 97}%;animation-delay:${-k * 0.7}s;transform:scale(${0.6 + (k % 4) * 0.25})"></span>`).join("");
+  $("privacyLocal").hidden = Net.enabled;
+  $("privacyCompare").hidden = !Net.enabled;
+
+  const resetLine = () => { line.style.height = "30px"; line.style.left = ""; };
+
+  // ---------- home ----------
+  function drawPick() {
+    $("pick").innerHTML = PK.map((k) => `<button class="pk" type="button" data-k="${k}" role="radio" aria-checked="${k === me}">${mini(k)}<b>${esc(NAME[k])}</b></button>`).join("");
+  }
+  $("pick").addEventListener("click", (e) => {
+    const b = e.target.closest(".pk"); if (!b) return;
+    me = b.dataset.k; Net.setPref("pilot", me); setPilot(); drawPick();
+    $("pick").querySelector(`[data-k="${me}"]`).focus();
+  });
+  function home() {
+    clearInterval(timer);
+    $("hud").hidden = true; $("qbox").hidden = true; $("end").hidden = true;
+    sea.classList.add("solo"); sea.classList.remove("end");
+    pond.innerHTML = ""; resetLine(); fb.classList.remove("show");
+    drawPick(); $("home").hidden = false;
+  }
+
+  // ---------- rounds ----------
+  function start() {
+    log = []; stats = null; i = 0; score = 0; right = 0; $("sc").textContent = 0;
+    $("home").hidden = true; $("end").hidden = true;
+    $("hud").hidden = false; $("qbox").hidden = false;
+    sea.classList.remove("solo", "end");
+    round();
+  }
+
+  let fishes = [], t0 = 0, swimOn = false;
+  function setupSwim() {
+    t0 = performance.now();
+    fishes = [...pond.querySelectorAll(".fish")].map((el, k) => ({ el, ph: Math.random() * 6, fx: 0.35 + Math.random() * 0.25, fy: 0.5 + Math.random() * 0.4, ax: 0.05 + Math.random() * 0.04, base: el.offsetLeft, wd: el.offsetWidth, ay: 10 + Math.random() * 12, from: (k % 2 ? 1 : -1) * (1.1 + k * 0.15), dashAt: 2 + Math.random() * 4, r: false, stop: false }));
+    if (!swimOn) { swimOn = true; requestAnimationFrame(swim); }
+  }
+  const freeze = () => fishes.forEach((o) => { o.stop = true; });
+  function swim() {
+    const now = performance.now(), W = sea.clientWidth, el = (now - t0) / 1000;
+    for (const o of fishes) {
+      if (o.stop || !o.el.isConnected) continue;
+      if (reduceMotion) { o.el.style.transform = "translateY(-50%)"; continue; }
+      const t = el + o.ph, ph = t * o.fx;
+      const dash = ((el + o.ph * 0.7) % o.dashAt) < 0.45; // short burst of speed now and then
+      if (dash) o.ph += 0.035;
+      const x = Math.max(8 - o.base, Math.min(W - 8 - o.base - o.wd, Math.sin(ph) * o.ax * W + Math.sin(ph * 2.3) * 10));
+      const y = Math.sin(t * o.fy * 2) * o.ay + Math.sin(t * 1.3) * 4;
+      const vx = Math.cos(ph) * o.ax * W, vy = Math.cos(t * o.fy * 2) * o.ay * o.fy * 2;
+      const e = Math.min(1, el / 1.1), ease = 1 - Math.pow(1 - e, 3), ex = (1 - ease) * o.from * W;
+      const goingRight = (ex === 0 ? vx : -o.from) > 0;
+      if ((Math.abs(vx) > 8 || ex) && goingRight !== o.r) { o.r = goingRight; o.el.classList.toggle("r", o.r); }
+      o.el.classList.toggle("dash", dash);
+      const tilt = Math.max(-9, Math.min(9, Math.atan2(vy, Math.abs(vx) + 30) * 57)) * (o.r ? -1 : 1);
+      o.el.style.transform = `translate(${(x + ex).toFixed(1)}px,${y.toFixed(1)}px) translateY(-50%) rotate(${tilt.toFixed(1)}deg)`;
+    }
+    requestAnimationFrame(swim);
+  }
+
+  function round() {
+    const r = Q[i]; locked = false; fb.classList.remove("show"); resetLine();
+    $("st").textContent = i + 1; $("qtag").textContent = r.tag; $("qtext").textContent = r.q;
+    const items = shuffle(r.a.map((t, k) => ({ t, k })));
+    const L = D.lanes(items.length);
+    pond.innerHTML = items.map((it, k) => `<button class="fish" type="button" data-k="${it.k}" style="top:calc(${L[k].top}% + 18px);left:min(${L[k].left}%, calc(100% - 290px));--c:${COLORS[(k + i) % COLORS.length]};--w:${0.3 + k * 0.05}s"><span class="tail"></span><span class="body"><span>${esc(it.t)}</span></span></button>`).join("");
+    setupSwim();
+    pond.querySelectorAll(".fish").forEach((f) => { f.onclick = () => pick(f, r); });
+    left = META.seconds; tick(); clearInterval(timer);
+    timer = setInterval(() => { left -= 0.2; tick(); if (left <= 0) { clearInterval(timer); timeout(r); } }, 200);
+  }
+  const tick = () => { $("tbar").style.transform = `scaleX(${Math.max(0, left / META.seconds)})`; };
+  function cast(f, done) {
+    const s = sea.getBoundingClientRect(), b = f.querySelector(".body").getBoundingClientRect();
+    line.style.left = (b.left + b.width / 2 - s.left) + "px";
+    line.style.height = (b.top + b.height / 2 - s.top - 32) + "px";
+    setTimeout(done, reduceMotion ? 0 : 520);
+  }
+  function pick(f, r) {
+    if (locked) return; locked = true; clearInterval(timer); freeze();
+    const ok = f.dataset.k === "0";
+    cast(f, () => {
+      log.push({ q: r.q, a: r.a[0], fb: r.fb, ok });
+      if (ok) {
+        f.classList.add("right"); const p = D.points(left, META); score += p; right++; $("sc").textContent = score;
+        setTimeout(() => { f.classList.add("go", "caught"); f.style.transform += " translateY(-260%) rotate(-12deg)"; line.style.height = "30px"; }, 250);
+        show(`תפסת! +${p}`, r.fb);
+      } else {
+        f.classList.add("wrong"); pond.querySelector('[data-k="0"]').classList.add("right"); line.style.height = "30px";
+        show("הדג הזה ברח", `החכה הנכונה: ${r.a[0]}. ${r.fb}`);
+      }
+    });
+  }
+  function timeout(r) {
+    if (locked) return; locked = true; freeze();
+    log.push({ q: r.q, a: r.a[0], fb: r.fb, ok: false });
+    pond.querySelector('[data-k="0"]').classList.add("right");
+    show("נגמר הזמן", `החכה הנכונה: ${r.a[0]}. ${r.fb}`);
+  }
+  function show(h, p) {
+    $("fbh").textContent = h; $("fbp").textContent = p;
+    $("next").textContent = i === Q.length - 1 ? "לסיכום" : "לתחנה הבאה";
+    fb.classList.add("show"); $("next").focus({ preventScroll: true });
+  }
+  $("next").addEventListener("click", () => { fb.classList.remove("show"); i++; if (i < Q.length) round(); else end(); });
+
+  // ---------- end ----------
+  let lastBlob = null, cardUrl = "", info = null;
+  function drawReview() {
+    const cmp = stats ? D.compare(score, stats) : null;
+    $("review").innerHTML = log.map((l, k) => `<div class="${l.ok ? "" : "x"}"><i>${l.ok ? "✓" : "✗"}</i> ${esc(l.q)} <b>${esc(l.a)}</b>. ${esc(l.fb)}${cmp ? `<span class="pct">${cmp.rates[k]}% מהקהילה דגו נכון</span>` : ""}</div>`).join("");
+  }
+  function end() {
+    clearInterval(timer);
+    $("qbox").hidden = true; sea.classList.add("solo", "end"); pond.innerHTML = ""; resetLine();
+    const rk = D.rankFor(score, MAX, C.ranks);
+    const others = PK.filter((k) => k !== me).map((k) => ({ id: k, score: Math.round(MAX * (0.42 + Math.random() * 0.42)) }));
+    const rows = D.leaderboard(me, score, others);
+    const pos = rows.findIndex((r) => r.me) + 1;
+    $("score").textContent = score;
+    $("scoreLine").textContent = `חכות · ${right} מתוך ${Q.length} תחנות`;
+    $("rankTitle").textContent = (pos === 1 ? "מקום ראשון! " : "") + rk.title;
+    $("rankText").textContent = rk.text;
+    $("board").innerHTML = rows.map((r, n) => `<div class="lr${r.me ? " me" : ""}" style="animation-delay:${n * 0.12}s"><span class="p">${n + 1}</span>${mini(r.id)}<span>${esc(NAME[r.id])}${r.me ? " (את/ה)" : ""}</span><span>${r.score}</span></div>`).join("");
+    drawReview();
+    resetCompare();
+    $("why").value = Net.pref("why");
+    $("end").hidden = false;
+    info = { score, right, rk: rk.title, pos };
+    refreshCard();
+    sea.scrollIntoView({ block: "start" });
+    if (pos === 1 && !reduceMotion) confetti();
+  }
+  function confetti() {
+    for (let n = 0; n < 70; n++) {
+      const d = document.createElement("i"); d.className = "conf";
+      d.style.left = Math.random() * 100 + "%"; d.style.background = COLORS[n % 5];
+      d.style.animationDuration = 2 + Math.random() * 2 + "s"; d.style.animationDelay = Math.random() * 0.7 + "s";
+      sea.appendChild(d); setTimeout(() => d.remove(), 5000);
+    }
+  }
+  $("go").addEventListener("click", start);
+  $("again").addEventListener("click", start);
+  $("swap").addEventListener("click", home);
+
+  // ---------- compare with the community ----------
+  function resetCompare() {
+    $("cmp").hidden = !Net.enabled;
+    $("cmpBtn").disabled = false; $("cmpBtn").hidden = false;
+    $("cmpBtn").textContent = "הראו לי איך אני למול כולם";
+    $("cmpStatus").textContent = "";
+  }
+  async function runCompare() {
+    const btn = $("cmpBtn"), status = $("cmpStatus");
+    btn.disabled = true; btn.textContent = "שולח…"; status.textContent = "";
+    try {
+      const data = await Net.submit(META.version, score, D.encode(log, Q.length));
+      const cmp = D.compare(score, data);
+      if (!cmp) {
+        status.textContent = `הניקוד נשמר. עד עכשיו שיחקו ${data.n}, ההשוואה תופיע מ-${Net.minCompare} דייגים.`;
+        btn.disabled = false; btn.textContent = "לבדוק שוב";
+        return;
+      }
+      stats = data; status.textContent = cmp.message; btn.hidden = true; drawReview();
+    } catch {
+      status.textContent = "לא הצלחנו להתחבר. התוצאה שלך כאן, אפשר לנסות שוב.";
+      btn.disabled = false; btn.textContent = "לנסות שוב";
+    }
+  }
+  $("cmpBtn").addEventListener("click", runCompare);
+
+  // ---------- share as an image ----------
+  function wrapLines(x, t, max, n) {
+    const out = []; let cur = "";
+    for (const w of t.split(/\s+/)) { const c = cur ? cur + " " + w : w; if (x.measureText(c).width > max && cur) { out.push(cur); cur = w; } else cur = c; }
+    if (cur) out.push(cur);
+    if (out.length > n) { out.length = n; out[n - 1] += "…"; }
+    return out;
+  }
+  function boatImg() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 150 64"><path d="M8 38 H122 L108 56 H24 Z" fill="#f2b53a"/><path d="M24 56 H108 L112 51 H20Z" fill="#c98a17"/>${ART[me]}<path d="M72 26 L137 22" stroke="#e8f1f4" stroke-width="3" stroke-linecap="round"/><path d="M137 22V60" stroke="#f2b53a" stroke-width="1.2"/><text x="40" y="49" font-family="Arial" font-size="9" font-weight="800" fill="#2a1c00">EX:AI</text></svg>`;
+    return new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  }
+  async function makeCard(o, why) {
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    try { await document.fonts.load("800 80px Rubik"); } catch { /* system font */ }
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#123b57"); g.addColorStop(0.25, "#0a2b42"); g.addColorStop(1, "#04121d"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.035)"; for (let k = -2; k < 10; k++) { x.beginPath(); x.moveTo(k * 140, 300); x.lineTo(k * 140 + 40, 300); x.lineTo(k * 140 + 260, H); x.lineTo(k * 140 + 220, H); x.fill(); }
+    x.fillStyle = "#0b3550"; x.beginPath(); x.moveTo(0, 300); for (let k = 0; k <= W; k += 10) x.lineTo(k, 300 + Math.sin(k / 45) * 10); x.lineTo(W, 0); x.lineTo(0, 0); x.fill();
+    const im = await boatImg(); if (im) x.drawImage(im, W / 2 - 300, 40, 600, 256);
+    [[110, 1180, 1], [930, 1120, -1], [180, 560, -1], [900, 640, 1]].forEach(([fx, fy, d], k) => { x.save(); x.translate(fx, fy); x.scale(d, 1); x.fillStyle = COLORS[k]; x.beginPath(); x.ellipse(0, 0, 56, 30, 0, 0, 7); x.fill(); x.beginPath(); x.moveTo(50, 0); x.lineTo(92, -28); x.lineTo(82, 0); x.lineTo(92, 28); x.fill(); x.fillStyle = "#10202a"; x.beginPath(); x.arc(-28, -6, 6, 0, 7); x.fill(); x.restore(); });
+    x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.fillStyle = "#9fb6c0"; x.font = "500 40px Rubik, Arial"; x.fillText(C.share.community, W / 2, 370);
+    x.fillStyle = "#f2b53a"; x.font = "800 260px Rubik, Arial"; x.fillText(String(o.score), W / 2, 620);
+    x.fillStyle = "#e8f1f4"; x.font = "500 46px Rubik, Arial"; x.fillText(`חכות · ${o.right} מתוך ${Q.length} תחנות`, W / 2, 700);
+    x.font = "800 64px Rubik, Arial"; x.fillText(o.rk, W / 2, 800);
+    x.fillStyle = "#9fb6c0"; x.font = "500 38px Rubik, Arial"; x.fillText(`${NAME[me]} · מקום ${o.pos} מתוך ${PK.length} בסירה`, W / 2, 860);
+    if (why) {
+      x.fillStyle = "rgba(255,255,255,.08)"; x.beginPath(); if (x.roundRect) x.roundRect(110, 910, 860, 250, 28); else x.rect(110, 910, 860, 250); x.fill();
+      x.fillStyle = "#f2b53a"; x.font = "800 52px Rubik, Arial"; x.fillText("למה לא?", W / 2, 980);
+      x.fillStyle = "#e8f1f4"; x.font = "500 40px Rubik, Arial"; wrapLines(x, why, 780, 3).forEach((l, k) => x.fillText(l, W / 2, 1040 + k * 52));
+    }
+    x.fillStyle = "#e8f1f4"; x.font = "800 58px Rubik, Arial"; x.fillText(C.share.tagline, W / 2, H - 90);
+    return new Promise((res) => c.toBlob(res, "image/png"));
+  }
+  function refreshCard() {
+    makeCard(info, $("why").value.trim()).then((b) => {
+      if (!b) return;
+      lastBlob = b; if (cardUrl) URL.revokeObjectURL(cardUrl);
+      cardUrl = URL.createObjectURL(b); $("card").src = cardUrl;
+    });
+  }
+  let tm = 0;
+  $("why").addEventListener("input", () => { Net.setPref("why", $("why").value); clearTimeout(tm); tm = setTimeout(refreshCard, 500); });
+  const msg = (t) => { $("msg").textContent = t; };
+  const asFile = () => new File([lastBlob], C.share.file, { type: "image/png" });
+  function save() {
+    if (!lastBlob) return false;
+    const a = document.createElement("a"); a.href = cardUrl; a.download = C.share.file;
+    document.body.appendChild(a); a.click(); a.remove();
+    msg("התמונה נשמרה. עכשיו מצרפים אותה בוואטסאפ.");
+    return true;
+  }
+  $("save").addEventListener("click", save);
+  $("wa").addEventListener("click", async () => {
+    const text = D.fill(C.share.message, { pilot: NAME[me], score });
+    try {
+      if (lastBlob && navigator.canShare && navigator.canShare({ files: [asFile()] })) { await navigator.share({ files: [asFile()], text }); msg("נשלח לשיתוף."); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    save();
+    const a = document.createElement("a"); a.href = "https://wa.me/?text=" + encodeURIComponent(text); a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("copyImg").addEventListener("click", async () => {
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": lastBlob })]); msg("התמונה הועתקה. אפשר להדביק בוואטסאפ ווב."); }
+    catch { msg("הדפדפן לא מאפשר להעתיק תמונה כאן. נסו את שמירת התמונה."); }
+  });
+
+  $("takeaways").innerHTML = C.takeaways.map((t, k) => `<div><b>${k + 1}.</b> ${esc(t)}</div>`).join("");
+  setPilot();
+  home();
+})();
+</script>
+</body>
+</html>

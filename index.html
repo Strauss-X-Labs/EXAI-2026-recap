@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EX:AI 2026 · האירוע המסכם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* The hub: one screen, one link per page. Nothing here talks to the network. */
+:root{color-scheme:light dark;--font-body:Rubik,"Segoe UI",Arial,sans-serif;--bg:light-dark(#F5F3EE,#0E192B);--card:light-dark(#FFFFFF,#16243C);--ink:light-dark(#14213D,#F2F0EA);--soft:light-dark(#4A5568,#B7C1D1);--line:light-dark(#E2DCCD,#2A3A55);--gold:#f2b53a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font-body)}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px)}
+.k{color:light-dark(#8a5a00,var(--gold));font-weight:700;margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:6px 0 10px;font-weight:800}
+.lead{color:var(--soft);margin:0 0 28px;max-width:56ch}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+a.card{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none;border-top:6px solid var(--gold)}
+a.card:hover{border-color:var(--gold)}
+a.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card h2{margin:0;font-size:22px;font-weight:800}
+.card p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.card .go{display:inline-block;margin-top:12px;font-weight:700}
+footer{margin-top:32px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="k">EX:AI · 2026</p>
+  <h1>האירוע המסכם</h1>
+  <p class="lead">הדפים של האירוע במקום אחד. כל דף עובד לבד, גם בטלפון וגם על מסך גדול.</p>
+  <ul id="pages"></ul>
+  <footer>שום דבר לא נשלח מהדף הזה. בדפים עצמם, תשובות יוצאות רק כשלוחצים, ובלי שם.</footer>
+</main>
+
+<script type="application/json" id="content">
+{
+  "meta": { "version": "1.0.0", "title": "האירוע המסכם" },
+  "pages": [
+    { "dir": "fishing", "title": "חכות, לא דגים", "text": "משחק של 13 תחנות מהמסע של הקהילה ב-2026. דגים את החכה הנכונה, ובסוף משתפים תמונה." },
+    { "dir": "forum-2027", "title": "בונים יחד את 2027", "text": "בוחרים נושאים לרבעון הראשון ואת הפורמטים ליום המפגש. התוצאות עולות על המסך בזמן אמת." }
+  ]
+}
+</script>
+
+<script id="ex-ui">
+(() => {
+  "use strict";
+  const C = JSON.parse(document.getElementById("content").textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // dir/index.html works both on GitHub Pages and when the folder is opened from disk.
+  document.getElementById("pages").innerHTML = C.pages.map((p) =>
+    `<li><a class="card" href="${esc(p.dir)}/index.html"><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><span class="go">לפתוח ←</span></a></li>`).join("");
+})();
+</script>
+</body>
+</html>

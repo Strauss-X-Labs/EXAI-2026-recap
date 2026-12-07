@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בונים יחד את 2027 · EX:AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, quick, phone-first; the forum's own navy/orange
+   IDEA: a hand of format cards you pick from, then the room's tally
+   PICTURE: the card list itself (form) and a live ranked board (results)
+   COLOUR+TYPE: forum navy, orange accent, blue/teal per category; Heebo
+   LAYOUT: one column on phones; results fill a projector screen */
+:root{color-scheme:light dark;--font-body:Heebo,Arial,sans-serif;--bg:light-dark(#F5F3EE,#0E192B);--card:light-dark(#FFFFFF,#16243C);--ink:light-dark(#14213D,#F2F0EA);--soft:light-dark(#4A5568,#B7C1D1);--line:light-dark(#E2DCCD,#2A3A55);--navy:#0E192B;--or:#A65C1A;--orx:#E8A15C;--bl:#2F7AD9;--tl:#1F8C75}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orx);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--navy);color:#F2F0EA;padding:22px max(5vw,16px) 20px}
+.top .in{max-width:760px;margin:0 auto}
+.top p.k{color:var(--orx);font-weight:700;font-size:14px}
+.top h1{font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;margin-top:4px}
+.top p.s{color:#B7C1D1;margin-top:8px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tabs .ed{display:none}
+.tabs.host .ed{display:inline-block}
+.tabs button{border:1px solid #3A4B68;background:transparent;color:#F2F0EA;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:700;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--orx);border-color:var(--orx);color:#2A1606}
+.top.wide .in{max-width:1500px}
+
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.gwrap{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 0}
+.note{border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.note.warn{background:light-dark(#FBEBDD,#3A2A1A);color:light-dark(#6B3510,#F6D3B0)}
+.note.ok{background:light-dark(#D4F2EA,#123A33);color:light-dark(#0F4D40,#BDEBDF)}
+.q{background:var(--card);border-radius:18px;padding:18px 16px 16px;margin-top:14px;border:1px solid var(--line)}
+.qh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.q h2{font-size:21px;font-weight:800;line-height:1.2}
+.q p.hint{color:var(--soft);font-size:15px;margin-top:4px}
+.cnt{font-weight:800;color:light-dark(var(--or),var(--orx));font-size:15px;white-space:nowrap}
+.cat{font-size:13px;font-weight:700;color:var(--soft);margin:14px 2px 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.op{display:flex;align-items:center;gap:10px;text-align:right;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:16px;line-height:1.3}
+.op .dot{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
+.op[data-c=t]{--cc:var(--or)}.op[data-c=x]{--cc:var(--bl)}.op[data-c=h]{--cc:var(--tl)}
+.op[aria-pressed=true]{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent)}
+.op[aria-pressed=true] .dot{background:var(--cc);border-color:var(--cc)}
+.op:disabled{opacity:.4;cursor:not-allowed}
+.orow{display:flex;gap:6px;align-items:stretch}
+.orow .op{flex:1}
+.ic{flex:none;width:48px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;filter:grayscale(1);opacity:.55}
+.ic[aria-pressed=true]{filter:none;opacity:1}
+.ic.g[aria-pressed=true]{border-color:#C9A227;background:color-mix(in srgb,#C9A227 16%,transparent)}
+.ic.b[aria-pressed=true]{border-color:#8A94A6;background:color-mix(in srgb,#8A94A6 18%,transparent)}
+.marks{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700;color:var(--soft)}
+.marks .on{color:var(--ink)}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:48px}
+textarea{resize:vertical;min-height:70px;margin-top:10px}
+.blanks{display:grid;gap:8px;margin-top:10px}
+.add{margin-top:10px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;font-weight:700;color:var(--soft)}
+.bar{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px max(4vw,14px)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.bar p{color:var(--soft);font-size:14px}
+.go{background:var(--or);color:#fff;border:0;border-radius:999px;padding:12px 28px;min-height:48px;font-weight:800;font-size:17px;cursor:pointer}
+.go:disabled{background:#6B7280;cursor:not-allowed}
+.done{text-align:center;padding:40px 10px}
+.done h2{font-size:28px;font-weight:800}
+.done p{color:var(--soft);margin-top:8px}
+.done button{margin-top:18px}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;font-weight:700}
+
+.results{max-width:1500px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+.tbars{margin-top:22px;display:grid;gap:14px}
+.tb{display:grid;grid-template-columns:minmax(0,28em) minmax(0,1fr) 3em;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:16px 22px}
+.tb .lab{font-size:clamp(18px,1.7vw,26px);font-weight:700}
+.tb .tr{height:26px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:13px;overflow:hidden}
+.tb .fl{display:block;height:100%;background:var(--or);border-radius:13px;transition:width .5s}
+.tb.lead .fl{background:light-dark(var(--navy),var(--orx))}
+.tb .num{font-size:clamp(20px,2vw,32px);font-weight:800;text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.tb{grid-template-columns:minmax(0,1fr) 2.4em}.tb .tr{grid-column:1/-1;grid-row:2}}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rhead h2{font-size:clamp(28px,3.4vw,48px);font-weight:800;line-height:1.05}
+.big{font-size:clamp(40px,5vw,72px);font-weight:800;color:light-dark(var(--or),var(--orx));line-height:1}
+.big small{font-size:18px;color:var(--soft);font-weight:500;margin-inline-start:8px}
+.day{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:18px}
+.slot{background:var(--card);border-radius:18px;padding:16px;border-top:6px solid var(--cc,var(--line));min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.slot .n{font-size:15px;font-weight:800;color:var(--soft)}
+.slot h3{font-size:clamp(18px,1.6vw,24px);line-height:1.2;font-weight:800;margin-top:6px}
+.slot .v{font-size:15px;color:var(--soft);margin-top:8px}
+.slot.empty h3{color:var(--soft);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.panel{background:var(--card);border-radius:18px;padding:18px 20px}
+.panel h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:5px 0;font-size:16px}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tr{height:16px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:8px;overflow:hidden}
+.row .fl{display:block;height:100%;border-radius:8px;background:var(--cc);transition:width .5s}
+.row .num{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:4px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--cc);margin-inline-end:6px;vertical-align:-1px}
+.cards3{display:grid;gap:18px}
+.mini li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
+.mini li:last-child{border:0}
+.mini ul,.ideas ul{list-style:none;margin:0;padding:0}
+.mini b{font-variant-numeric:tabular-nums}
+.ideas li{background:var(--bg);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:16px}
+.why{color:var(--soft);font-size:15px}
+.emp{color:var(--soft);font-size:15px}
+@media(max-width:1000px){.day{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="in">
+    <p class="k">EX:AI · בונים יחד את 2027</p>
+    <h1 id="ttl"></h1>
+    <p class="s" id="sub"></p>
+    <nav class="tabs" id="tabs" aria-label="מסכים">
+      <button type="button" data-v="topics" aria-pressed="true">1 · נושאים לרבעון הראשון</button>
+      <button type="button" data-v="form" aria-pressed="false">2 · היום של הפורום</button>
+      <button type="button" class="ed" data-v="tresults" aria-pressed="false">תוצאות: נושאים</button>
+      <button type="button" class="ed" data-v="results" aria-pressed="false">תוצאות: היום של הפורום</button>
+    </nav>
+  </div>
+</header>
+
+<div class="gwrap"><p class="note warn" id="noSend" hidden>השאלון עוד לא מחובר לגיליון. אפשר לעבור עליו, אבל התשובה לא תישמר.</p></div>
+
+<main id="topics">
+  <p class="note ok" id="tsaved" hidden></p>
+  <div id="task">
+    <section class="q" aria-labelledby="ht">
+      <div class="qh"><h2 id="ht">בחרו <span class="tmax"></span> נושאים</h2><span class="cnt" id="tcnt"></span></div>
+      <p class="hint">מה הכי דחוף לכם שייכנס לפורום ברבעון הראשון של 2027?</p>
+      <div class="opts" id="ot" style="margin-top:12px"></div>
+      <p class="emp" id="tempty" hidden>הנושאים עוד לא הוגדרו.</p>
+    </section>
+  </div>
+  <div class="done" id="tdone" hidden>
+    <h2>תודה! הבחירה נשמרה</h2>
+    <p>התוצאות של כולם יוצגו עכשיו על המסך.</p>
+    <button type="button" class="ghost" id="tedit">לשנות את הבחירה</button>
+  </div>
+</main>
+
+<main id="form" hidden>
+  <p class="note ok" id="saved" hidden></p>
+  <div id="ask">
+    <section class="q" aria-labelledby="h5">
+      <div class="qh"><h2 id="h5">1. בחרו <span class="fmax"></span> פורמטים</h2><span class="cnt" id="cnt"></span></div>
+      <p class="hint">אילו פעילויות הייתם רוצים לראות ביום מפגש של 4 שעות? אחר כך סמנו ⭐ על אחד מהם כקלף זהב: פורמט שחייב להיות בכל מפגש. ו־🗑️ על פורמט אחד שלא בחרתם, שהייתם מוציאים.</p>
+      <div class="marks"><span id="mg"></span><span id="mb"></span></div>
+      <div id="o5"></div>
+      <textarea id="why" maxlength="200" placeholder="למה לפח? (משפט אחד, לא חובה)" aria-label="למה לפח?" hidden></textarea>
+    </section>
+    <section class="q" aria-labelledby="hn">
+      <h2 id="hn">2. ✏️ קלף ריק</h2>
+      <p class="hint">פורמט שלא חשבנו עליו. אפשר יותר מאחד, ואפשר לדלג.</p>
+      <div class="blanks" id="bl"></div>
+      <button type="button" class="add" id="addB">+ עוד רעיון</button>
+    </section>
+  </div>
+  <div class="done" id="done" hidden>
+    <h2>תודה! התשובה נשמרה</h2>
+    <p>התוצאות של כולם יוצגו עכשיו על המסך.</p>
+    <button type="button" class="ghost" id="edit">לשנות את התשובה</button>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <p id="barMsg"></p>
+    <button type="button" class="go" id="send">שליחה</button>
+  </div>
+</div>
+
+<section class="results" id="tresults" aria-live="polite" hidden>
+  <div class="rhead">
+    <h2>מה הכי דחוף לרבעון הראשון</h2>
+    <div class="big" id="ttotal">0<small>הצביעו</small></div>
+  </div>
+  <p class="note warn" id="tNote" hidden></p>
+  <div class="tbars" id="tbars"></div>
+  <p class="why" style="margin-top:18px">את הנושאים עורכים בגיליון, בלשונית forum_topics. שינוי שם של נושא מאפס את הקולות שלו.</p>
+</section>
+
+<section class="results" id="results" aria-live="polite" hidden>
+  <div class="rhead">
+    <div>
+      <h2>היום של הפורום</h2>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="big" id="total">0<small>ענו</small></div>
+  </div>
+  <p class="note warn" id="rNote" hidden></p>
+  <div class="day" id="day"></div>
+  <div class="grid2">
+    <div class="panel"><h3>כל הפורמטים</h3><div id="all"></div></div>
+    <div class="cards3">
+      <div class="panel mini"><h3>⭐ קלף זהב</h3><ul id="gl"></ul></div>
+      <div class="panel mini"><h3>🗑️ לפח</h3><ul id="bn"></ul><div id="whys"></div></div>
+      <div class="panel ideas"><h3>✏️ רעיונות חדשים</h3><ul id="ideas"></ul></div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="content">
+{
+  "meta": { "version": "1.0.0", "title": "בונים יחד את 2027", "maxFormats": 5, "maxTopics": 2, "maxIdeas": 5, "slots": 6 },
+  "categories": [
+    { "id": "t", "name": "תוכן" },
+    { "id": "x", "name": "התנסות" },
+    { "id": "h", "name": "חיבורים" }
+  ],
+  "formats": [
+    { "id": "uc", "cat": "t", "name": "Use case מארגון בפורום" },
+    { "id": "vd", "cat": "t", "name": "ספק מציג פתרון דרך לקוח" },
+    { "id": "ex", "cat": "t", "name": "הרצאת מומחה" },
+    { "id": "ig", "cat": "t", "name": "סבב Ignite: כמה מומחים, 5 דק׳ לכל אחד" },
+    { "id": "pn", "cat": "t", "name": "פאנל" },
+    { "id": "rt", "cat": "t", "name": "שולחן עגול" },
+    { "id": "mt", "cat": "t", "name": "מתודולוגיה וטיפים למחר בבוקר" },
+    { "id": "ch", "cat": "x", "name": "עבודה על אתגר בקבוצות" },
+    { "id": "ho", "cat": "x", "name": "Hands-on עם כלים" },
+    { "id": "dm", "cat": "x", "name": "דמו חי" },
+    { "id": "tr", "cat": "x", "name": "סיור בארגון מארח" },
+    { "id": "mm", "cat": "h", "name": "מינגלינג מנוהל (למשל ספיד דייטינג)" },
+    { "id": "mf", "cat": "h", "name": "מינגלינג חופשי" },
+    { "id": "aq", "cat": "h", "name": "שאלות פתוחות לעמית מומחה" },
+    { "id": "dr", "cat": "h", "name": "דרינק צהריים" }
+  ],
+  "topics": []
+}
+</script>
+
+<script type="application/json" id="config">
+{
+  "endpoint": "",
+  "pollSeconds": 5
+}
+</script>
+
+<script id="ex-domain">
+// Domain: pure functions. Selections and tallies in, data out. No DOM, no time, no randomness.
+globalThis.EXDomain = (() => {
+  "use strict";
+
+  const emptyForm = () => ({ sel: [], gold: "", bin: "", why: "", ideas: [""] });
+
+  // Pick or drop a format. Dropping it also drops its gold mark; picking it clears its bin mark.
+  const toggleFormat = (s, id, max) => {
+    if (s.sel.includes(id)) return { ...s, sel: s.sel.filter((x) => x !== id), gold: s.gold === id ? "" : s.gold };
+    if (s.sel.length >= max) return s;
+    return { ...s, sel: s.sel.concat(id), bin: s.bin === id ? "" : s.bin };
+  };
+  const toggleGold = (s, id) => (s.sel.includes(id) ? { ...s, gold: s.gold === id ? "" : id } : s);
+  const toggleBin = (s, id) => (s.sel.includes(id) ? s : { ...s, bin: s.bin === id ? "" : id });
+
+  const toggleTopic = (chosen, t, max) => {
+    if (chosen.includes(t)) return chosen.filter((x) => x !== t);
+    return chosen.length >= max ? chosen : chosen.concat(t);
+  };
+  // Topics can change in the sheet while someone is choosing. Keep only those still on the list.
+  const keepTopics = (chosen, topics) => chosen.filter((t) => topics.includes(t));
+
+  const formatsPayload = (s, maxIdeas) => ({
+    f: s.sel.slice(),
+    g: s.gold,
+    b: s.bin,
+    w: s.bin ? s.why.trim().slice(0, 200) : "",
+    x: s.ideas.map((x) => x.trim()).filter((x) => x.length > 0).map((x) => x.slice(0, 120)).slice(0, maxIdeas),
+  });
+
+  const ranked = (counts, formats) =>
+    formats.map((f) => ({ id: f.id, name: f.name, cat: f.cat, count: counts[f.id] || 0 }))
+      .sort((a, b) => b.count - a.count);
+
+  // The day: the top formats that got at least one vote, padded with empty slots.
+  const daySlots = (rows, n) => Array.from({ length: n }, (_, i) => (rows[i] && rows[i].count > 0 ? rows[i] : null));
+
+  const topList = (counts, formats, n) => {
+    const name = Object.fromEntries(formats.map((f) => [f.id, f.name]));
+    return Object.keys(counts).filter((id) => name[id] && counts[id] > 0)
+      .map((id) => ({ id, name: name[id], count: counts[id] }))
+      .sort((a, b) => b.count - a.count).slice(0, n);
+  };
+
+  const topicBars = (counts, topics, lead) => {
+    const rows = topics.map((t) => ({ topic: t, count: counts[t] || 0 })).sort((a, b) => b.count - a.count);
+    const max = Math.max(1, ...rows.map((r) => r.count));
+    return rows.map((r, i) => ({ ...r, pct: (r.count / max) * 100, lead: i < lead && r.count > 0 }));
+  };
+
+  const widths = (rows) => {
+    const max = Math.max(1, ...rows.map((r) => r.count));
+    return rows.map((r) => ({ ...r, pct: (r.count / max) * 100 }));
+  };
+
+  return Object.freeze({ emptyForm, toggleFormat, toggleGold, toggleBin, toggleTopic, keepTopics, formatsPayload, ranked, daySlots, topList, topicBars, widths });
+})();
+</script>
+
+<script id="ex-net">
+// Net adapter: the only block allowed to talk to the network or keep anything on the device.
+// Reads topics and tallies with no personal data. Answers leave only when "שליחה" is clicked.
+globalThis.EXNet = (() => {
+  "use strict";
+  const CONFIG = JSON.parse(document.getElementById("config").textContent);
+  const endpoint = typeof CONFIG.endpoint === "string" ? CONFIG.endpoint.trim() : "";
+  const enabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const DEVICE_KEY = "exai.device";
+  let memoryId = null;
+
+  const randomId = () => {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  };
+
+  const deviceId = () => {
+    try {
+      const saved = localStorage.getItem(DEVICE_KEY);
+      if (/^[0-9a-f]{32}$/.test(saved || "")) return saved;
+      const fresh = randomId();
+      localStorage.setItem(DEVICE_KEY, fresh);
+      return fresh;
+    } catch {
+      return (memoryId ??= randomId());
+    }
+  };
+
+  const read = async (res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Rejected");
+    return data;
+  };
+
+  // GET carries only the page, the question and the content version. Never the device id.
+  const get = async (q, version) => {
+    if (!enabled) throw new Error("Not configured");
+    return read(await fetch(endpoint + "?p=forum&q=" + q + "&v=" + encodeURIComponent(version)));
+  };
+
+  // k = "topics" with { t }, or k = "formats" with { f, g, b, w, x }.
+  const submit = async (version, k, part) => {
+    if (!enabled) throw new Error("Not configured");
+    return read(await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // simple request: no CORS preflight
+      body: JSON.stringify(Object.assign({ p: "forum", v: version, d: deviceId(), k }, part)),
+    }));
+  };
+
+  return Object.freeze({
+    enabled,
+    pollSeconds: Math.max(3, Number(CONFIG.pollSeconds) || 5),
+    topics: (version) => get("topics", version),
+    results: (version) => get("results", version),
+    submit,
+  });
+})();
+</script>
+
+<script id="ex-ui">
+// UI adapter: reads the spec, asks the domain, draws. No tallying and no network here.
+(() => {
+  "use strict";
+  const C = JSON.parse(document.getElementById("content").textContent);
+  const D = globalThis.EXDomain, Net = globalThis.EXNet;
+  const M = C.meta, V = M.version, F = C.formats;
+  const NAME = Object.fromEntries(F.map((f) => [f.id, f.name]));
+  const CAT = Object.fromEntries(F.map((f) => [f.id, f.cat]));
+  const CC = { t: "var(--or)", x: "var(--bl)", h: "var(--tl)" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let form = D.emptyForm(), TOP = C.topics.slice(), tsel = [], view = "topics", host = false, pollTimer = 0, sending = false;
+
+  document.querySelectorAll(".tmax").forEach((x) => { x.textContent = M.maxTopics; });
+  document.querySelectorAll(".fmax").forEach((x) => { x.textContent = M.maxFormats; });
+  $("leg").innerHTML = C.categories.map((c) => `<span style="--cc:${CC[c.id]}">${esc(c.name)}</span>`).join("");
+  $("noSend").hidden = Net.enabled;
+
+  // ---------- topics ----------
+  function drawTopics() {
+    $("tempty").hidden = TOP.length > 0;
+    const full = tsel.length >= M.maxTopics;
+    $("ot").innerHTML = TOP.map((t, i) => { const on = tsel.includes(t); return `<button type="button" class="op" data-k="t" data-i="${i}" data-c="t" aria-pressed="${on}" ${full && !on ? "disabled" : ""}><span class="dot">${on ? "✓" : ""}</span><span>(${i + 1}) ${esc(t)}</span></button>`; }).join("");
+    $("tcnt").textContent = `${tsel.length} מתוך ${M.maxTopics}`;
+    syncBar();
+  }
+
+  // ---------- formats ----------
+  function opt(f, on, dis) {
+    return `<button type="button" class="op" data-k="m" data-id="${f.id}" data-c="${f.cat}" aria-pressed="${on}" ${dis ? "disabled" : ""}><span class="dot">${on ? "✓" : ""}</span><span>${esc(f.name)}</span></button>`;
+  }
+  function row(f, full) {
+    const on = form.sel.includes(f.id);
+    const ic = on
+      ? `<button type="button" class="ic g" data-k="g" data-id="${f.id}" aria-pressed="${form.gold === f.id}" aria-label="קלף זהב: ${esc(f.name)}">⭐</button>`
+      : `<button type="button" class="ic b" data-k="b" data-id="${f.id}" aria-pressed="${form.bin === f.id}" aria-label="לפח: ${esc(f.name)}">🗑️</button>`;
+    return `<div class="orow">${opt(f, on, full && !on)}${ic}</div>`;
+  }
+  function drawForm() {
+    const full = form.sel.length >= M.maxFormats;
+    $("o5").innerHTML = C.categories.map((c) => `<p class="cat">${esc(c.name)}</p><div class="opts">${F.filter((f) => f.cat === c.id).map((f) => row(f, full)).join("")}</div>`).join("");
+    $("mg").textContent = "⭐ קלף זהב: " + (form.gold ? NAME[form.gold] : "עוד לא סומן"); $("mg").className = form.gold ? "on" : "";
+    $("mb").textContent = "🗑️ לפח: " + (form.bin ? NAME[form.bin] : "עוד לא סומן"); $("mb").className = form.bin ? "on" : "";
+    $("why").hidden = !form.bin;
+    $("cnt").textContent = `${form.sel.length} מתוך ${M.maxFormats}`;
+    syncBar();
+  }
+  function drawBlanks() {
+    $("bl").innerHTML = form.ideas.map((b, i) => `<input type="text" maxlength="120" data-i="${i}" placeholder="רעיון לפורמט חדש" aria-label="רעיון לפורמט חדש ${i + 1}" value="${esc(b)}">`).join("");
+  }
+
+  function syncBar() {
+    const t = view === "topics", f = view === "form";
+    $("bar").hidden = !(t || f) || (t ? !$("tdone").hidden : !$("done").hidden);
+    const n = t ? tsel.length : form.sel.length;
+    $("send").disabled = sending || !Net.enabled || n === 0;
+    $("barMsg").textContent = !Net.enabled ? "השליחה עוד לא מחוברת לגיליון"
+      : t ? (tsel.length < M.maxTopics ? `נבחרו ${tsel.length} מתוך ${M.maxTopics} נושאים` : "התשובות לא נשמרות עם שם")
+      : (form.sel.length < M.maxFormats ? `נבחרו ${form.sel.length} מתוך ${M.maxFormats} פורמטים` : "התשובות לא נשמרות עם שם");
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".op,.ic"); if (!b || b.disabled) return;
+    const id = b.dataset.id, k = b.dataset.k;
+    if (k === "t") { const t = TOP[Number(b.dataset.i)]; if (t) tsel = D.toggleTopic(tsel, t, M.maxTopics); drawTopics(); refocus(`[data-k="t"][data-i="${b.dataset.i}"]`); return; }
+    if (k === "m") form = D.toggleFormat(form, id, M.maxFormats);
+    if (k === "g") form = D.toggleGold(form, id);
+    if (k === "b") form = D.toggleBin(form, id);
+    drawForm();
+    refocus(`[data-k="${k === "m" ? "m" : k}"][data-id="${id}"]`) || refocus(`[data-k="m"][data-id="${id}"]`);
+  });
+  // Redrawing replaces the buttons. Keep keyboard focus where it was.
+  const refocus = (sel) => { const el = document.querySelector(sel); if (el) el.focus(); return !!el; };
+  $("bl").addEventListener("input", (e) => { const i = Number(e.target.dataset.i); if (!Number.isNaN(i)) form = { ...form, ideas: form.ideas.map((x, j) => (j === i ? e.target.value : x)) }; });
+  $("why").addEventListener("input", () => { form = { ...form, why: $("why").value }; });
+  $("addB").addEventListener("click", () => { if (form.ideas.length < M.maxIdeas) { form = { ...form, ideas: form.ideas.concat("") }; drawBlanks(); $("bl").lastElementChild.focus(); } });
+
+  async function send() {
+    if (!Net.enabled || sending) return;
+    const t = view === "topics";
+    sending = true; $("send").textContent = "שולח…"; syncBar();
+    const note = t ? $("tsaved") : $("saved");
+    try {
+      if (t) await Net.submit(V, "topics", { t: tsel.slice() });
+      else await Net.submit(V, "formats", D.formatsPayload(form, M.maxIdeas));
+      note.hidden = true;
+      if (t) { $("task").hidden = true; $("tdone").hidden = false; } else { $("ask").hidden = true; $("done").hidden = false; }
+      window.scrollTo(0, 0);
+    } catch {
+      note.textContent = "השליחה לא הצליחה. נסו שוב בעוד רגע."; note.className = "note warn"; note.hidden = false;
+    } finally {
+      sending = false; $("send").textContent = "שליחה"; syncBar();
+    }
+  }
+  $("send").addEventListener("click", send);
+  $("edit").addEventListener("click", () => { $("ask").hidden = false; $("done").hidden = true; showSaved($("saved")); syncBar(); });
+  $("tedit").addEventListener("click", () => { $("task").hidden = false; $("tdone").hidden = true; showSaved($("tsaved")); syncBar(); });
+  const showSaved = (n) => { n.textContent = "כבר שלחת. אפשר לשנות ולשלוח שוב, והתשובה החדשה תחליף את הקודמת."; n.className = "note ok"; n.hidden = false; };
+
+  // ---------- results (the host screen) ----------
+  function drawResults(r) {
+    $("total").innerHTML = `${r.n}<small>ענו</small>`;
+    const rows = D.ranked(r.formats || {}, F);
+    $("day").innerHTML = D.daySlots(rows, M.slots).map((x, i) => x
+      ? `<div class="slot" style="--cc:${CC[CAT[x.id]]}"><div><p class="n">${i + 1}</p><h3>${esc(x.name)}</h3></div><p class="v">${x.count} קולות</p></div>`
+      : `<div class="slot empty"><p class="n">${i + 1}</p><h3>ממתין לתשובות</h3></div>`).join("");
+    $("all").innerHTML = D.widths(rows).map((x) => `<div class="row" style="--cc:${CC[x.cat]}"><span class="lab" title="${esc(x.name)}">${esc(x.name)}</span><span class="tr"><span class="fl" style="width:${x.pct}%"></span></span><span class="num">${x.count}</span></div>`).join("");
+    const list = (counts, el) => {
+      const a = D.topList(counts || {}, F, 3);
+      $(el).innerHTML = a.length ? a.map((x) => `<li><span>${esc(x.name)}</span><b>${x.count}</b></li>`).join("") : '<li class="emp">עוד אין בחירות</li>';
+    };
+    list(r.gold, "gl"); list(r.bin, "bn");
+    $("whys").innerHTML = (r.whys || []).filter((w) => NAME[w[0]]).slice(-4).map(([id, w]) => `<p class="why">„${esc(w)}“ · ${esc(NAME[id])}</p>`).join("");
+    const ideas = r.ideas || [];
+    $("ideas").innerHTML = ideas.length ? ideas.slice(-12).reverse().map((s) => `<li>${esc(s)}</li>`).join("") : '<li class="emp">עוד אין רעיונות</li>';
+  }
+  function drawTResults(r) {
+    $("ttotal").innerHTML = `${r.nt}<small>הצביעו</small>`;
+    const rows = D.topicBars(r.topicCounts || {}, TOP, M.maxTopics);
+    $("tbars").innerHTML = rows.length
+      ? rows.map((x) => `<div class="tb${x.lead ? " lead" : ""}"><span class="lab">${esc(x.topic)}</span><span class="tr"><span class="fl" style="width:${x.pct}%"></span></span><span class="num">${x.count}</span></div>`).join("")
+      : '<p class="emp">הנושאים עוד לא הוגדרו. מוסיפים אותם בגיליון, בלשונית forum_topics.</p>';
+  }
+  const EMPTY = { n: 0, nt: 0, formats: {}, gold: {}, bin: {}, whys: [], ideas: [], topicCounts: {} };
+  let lastOk = 0;
+  async function poll() {
+    clearTimeout(pollTimer);
+    if (view !== "results" && view !== "tresults") return;
+    try {
+      const r = await Net.results(V);
+      setTopics(r.topics);
+      drawResults(r); drawTResults(r); lastOk = 1;
+      $("rNote").hidden = true; $("tNote").hidden = true;
+    } catch {
+      for (const id of ["rNote", "tNote"]) { $(id).textContent = lastOk ? "החיבור לתוצאות נקטע. מנסים שוב." : "אין עדיין חיבור לנתונים. התוצאות יופיעו כשהחיבור יעבוד."; $(id).hidden = false; }
+    }
+    pollTimer = setTimeout(poll, Net.pollSeconds * 1000);
+  }
+
+  function setTopics(list) {
+    if (!Array.isArray(list)) return;
+    TOP = list.length ? list : C.topics.slice();
+    tsel = D.keepTopics(tsel, TOP);
+    drawTopics();
+  }
+  async function loadTopics(tries) {
+    try { setTopics((await Net.topics(V)).topics); }
+    catch { if (tries > 0) setTimeout(() => loadTopics(tries - 1), 3000); else $("tempty").textContent = "הנושאים עוד לא נטענו. נסו לרענן בעוד רגע."; }
+  }
+
+  // ---------- views ----------
+  const TT = {
+    topics: ["מה הכי דחוף לרבעון הראשון?", `בוחרים ${M.maxTopics} נושאים מתוך הרשימה`],
+    form: ["איך נראה יום מפגש שהייתם רוצים להגיע אליו?", `כל פעילות עד חצי שעה. בוחרים ${M.maxFormats} פורמטים, מסמנים קלף זהב וקלף לפח, ואפשר להוסיף רעיון חדש.`],
+    tresults: ["בונים יחד את 2027", "התוצאות מתעדכנות עם כל תשובה"],
+    results: ["בונים יחד את 2027", "התוצאות מתעדכנות עם כל תשובה"],
+  };
+  const HV = { "#formats": "form", "#results": "results", "#topics-results": "tresults" };
+  const VH = { form: "formats", results: "results", tresults: "topics-results", topics: "" };
+  function show(v) {
+    view = v;
+    // The results tabs appear once someone opens a results address. That is the host's screen.
+    if (v === "results" || v === "tresults") host = true;
+    $("tabs").classList.toggle("host", host);
+    $("topics").hidden = v !== "topics"; $("form").hidden = v !== "form";
+    $("results").hidden = v !== "results"; $("tresults").hidden = v !== "tresults";
+    $("top").classList.toggle("wide", v === "results" || v === "tresults");
+    $("ttl").textContent = TT[v][0]; $("sub").textContent = TT[v][1];
+    document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (v === "results" || v === "tresults") { if (!Net.enabled) { drawResults(EMPTY); drawTResults(EMPTY); for (const id of ["rNote", "tNote"]) { $(id).textContent = "התוצאות יופיעו אחרי שהדף יחובר לגיליון."; $(id).hidden = false; } } else poll(); }
+    syncBar();
+  }
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", VH[b.dataset.v] ? "#" + VH[b.dataset.v] : location.pathname); show(b.dataset.v); });
+  window.addEventListener("hashchange", () => show(HV[location.hash] || "topics"));
+
+  drawForm(); drawBlanks(); drawTopics();
+  show(HV[location.hash] || "topics");
+  if (Net.enabled) loadTopics(3);
+})();
+</script>
+</body>
+</html>
