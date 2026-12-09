@@ -20,7 +20,7 @@ const CONFIG = {
   maxPerMinute: 300, // global write limit, all pages together
   fishing: {
     sheet: "fishing",
-    stations: 13,      // must match the number of stations in fishing/index.html #content
+    stations: 9,       // must match the number of stations in fishing/index.html #content
     base: 10,          // must match meta.base
     bonusMax: 5,       // must match meta.bonusMax
     minCompare: 5,     // must match "minCompare" in fishing/index.html #config
