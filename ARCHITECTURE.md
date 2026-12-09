@@ -55,7 +55,7 @@ CONTENT, CONFIG ──► DOMAIN (pure) ──► UI (DOM, canvas, events)
 - **Content:** `meta` (גרסה, שניות לתחנה, בסיס ובונוס), `pilots`, `stations` (`a[0]` היא התשובה הנכונה, הסדר מעורבב בתצוגה), `ranks` (מהגבוה ל-0), `takeaways`, `share`.
 - **Domain:** `maxScore`, `points`, `rankFor`, `lanes`, `encode`/`hits`, `leaderboard`, `fill`, `compare`.
 - **Net:** `submit(version, score, bits)` → `{ n, avg, beat, rate }`. מטען: `{ p, v, d, s, a }`. במכשיר נשמרים: מזהה מכשיר, הדמות שנבחרה, וטקסט "למה לא?". הטקסט לא נשלח אף פעם.
-- **Sheet:** לשונית `fishing`: `received_at, device, content_version, score, s1..s13`.
+- **Sheet:** לשונית `fishing`: `received_at, device, content_version, score, s1..s9`.
 
 ### `forum-2027/` · בונים יחד את 2027
 - **Content:** `meta` (מגבלות), `categories`, `formats`, `topics` (fallback ריק; המקור הוא הגיליון).
